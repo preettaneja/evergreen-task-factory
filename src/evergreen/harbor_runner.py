@@ -28,6 +28,18 @@ def _rewards(out_dir: Path) -> list[float]:
     return values
 
 
+def _verifier_logs(out_dir: Path, limit: int = 3000) -> str:
+    """Collect the verifier's own output (stdout, report.json) so a failed trial explains itself."""
+    chunks = []
+    for f in sorted(out_dir.rglob("*")):
+        if f.is_file() and f.parent.name == "verifier" and f.name != "reward.txt":
+            try:
+                chunks.append(f"--- {f.name} ---\n{f.read_text(errors='replace')[-limit:]}")
+            except OSError:
+                pass
+    return "\n".join(chunks)[-limit * 2:]
+
+
 def run_one(task: Path, kind: str, out_root: Path) -> dict:
     out = out_root / task.name / kind
     shutil.rmtree(out, ignore_errors=True)
@@ -35,8 +47,11 @@ def run_one(task: Path, kind: str, out_root: Path) -> dict:
     proc = subprocess.run(cmd, capture_output=True, text=True)
     rewards = _rewards(out)
     ok = proc.returncode == 0 and rewards == [EXPECTED[kind]]
-    return {"task": task.name, "kind": kind, "ok": ok, "rewards": rewards, "returncode": proc.returncode,
-            "tail": (proc.stdout + proc.stderr)[-1200:]}
+    res = {"task": task.name, "kind": kind, "ok": ok, "rewards": rewards, "returncode": proc.returncode,
+           "tail": (proc.stdout + proc.stderr)[-1200:]}
+    if not ok:
+        res["verifier"] = _verifier_logs(out)
+    return res
 
 
 def check_all(cfg: Config, only: list[str] | None = None) -> int:
@@ -54,6 +69,7 @@ def check_all(cfg: Config, only: list[str] | None = None) -> int:
             print(f"{task.name:34} {kind:6} reward={res['rewards']} {'ok' if res['ok'] else 'FAILED'}")
             if not res["ok"]:
                 print(res["tail"])
+                print(res.get("verifier", ""))
     cfg.reports_dir.mkdir(exist_ok=True)
     name = "harbor-" + ("-".join(only) if only else "all") + ".json"
     (cfg.reports_dir / name).write_text(json.dumps(results, indent=2))
