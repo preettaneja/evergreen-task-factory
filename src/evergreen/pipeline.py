@@ -42,7 +42,7 @@ def scan(cfg: Config, baseline: Path, python: str, log=print) -> tuple[dict, dic
         cache.write_text(json.dumps(base))
     if not base["passed"]:
         raise SystemExit("the baseline commit has no passing tests; cannot build regression sets")
-    log(f"[scan] {len(base['passed'])} stable passing tests, {len(base['flaky'])} flaky excluded")
+    log(f"[scan] {len(base['passed'])} stable passing tests, {len(base['flaky'])} flaky and {len(base.get('env_sensitive', []))} host-dependent excluded")
     return repo_map, base
 
 
@@ -94,7 +94,8 @@ def run_all(cfg: Config, python: str = sys.executable, record: bool = False, log
                  "provider": provider.name, "model": cfg.llm.model,
                  "python": platform.python_version(), "harbor": "0.25.x",
                  "thresholds": vars(cfg.thresholds)},
-        "baseline": {"stable_passing": len(base["passed"]), "flaky": len(base["flaky"])},
+        "baseline": {"stable_passing": len(base["passed"]), "flaky": len(base["flaky"]),
+                     "env_sensitive": len(base.get("env_sensitive", []))},
         "proposals": [p.to_dict() for p in proposals],
         "tasks": tasks, "diversity": div,
         "llm": {"calls": budget.calls, "log": budget.log},
