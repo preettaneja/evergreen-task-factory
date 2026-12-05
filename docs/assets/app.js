@@ -32,14 +32,6 @@
     menu.addEventListener("click", function () { var o = links.classList.toggle("open"); menu.setAttribute("aria-expanded", o ? "true" : "false"); });
     links.addEventListener("click", function (e) { if (e.target.tagName === "A") { links.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); } });
   }
-  if ("IntersectionObserver" in window) {
-    var secs = $$("main section[id]"), navs = $$("[data-nav]");
-    var spy = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) navs.forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-nav") === e.target.id); }); });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    secs.forEach(function (s) { spy.observe(s); });
-  }
-
   if (!D) { var m = $("#main"); if (m) m.insertAdjacentHTML("afterbegin", '<p class="wrap muted" style="padding:60px 0">Run data is missing. Run <code>evergreen run</code> to generate it.</p>'); return; }
 
   var run = D, meta = D.meta || {}, site = D.site || {}, tasks = D.tasks || [], harbor = D.harbor || null;
@@ -68,13 +60,18 @@
   var stats = [[nAcc, "validated tasks", 0], [feat, "feature tests written", 0], [Math.round(mut * 100), "mean mutation score (%)", 0], [(run.baseline && run.baseline.stable_passing) || 0, "regression tests guarded per task", 0]];
   set("stats", stats.map(function (s) { return '<div class="stat reveal"><b data-count="' + s[0] + '">' + (reduced ? s[0] : 0) + "</b><span>" + esc(s[1]) + "</span></div>"; }).join(""));
 
+  var fs = $("#foot-status"); if (fs) { fs.textContent = allOk ? "all gates passing" : "needs attention"; }
+  var ex = [["Pipeline", "pipeline.html", "How a pinned commit becomes a sealed Harbor package, stage by stage."], ["Tasks", "tasks.html", "The instruction, patch and hidden tests of every generated task."],
+    ["Evidence", "evidence.html", "Gate matrix, mutation scores, diversity and container validation."], ["Provenance", "provenance.html", "Merkle root, digests and model usage, re-verifiable with one command."]];
+  set("explore-cards", ex.map(function (x, i) { return '<a class="reveal" href="' + x[1] + '"><span class="n">0' + (i + 1) + "</span><h3>" + x[0] + "</h3><p>" + esc(x[2]) + "</p><i>&rarr;</i></a>"; }).join(""));
+
   /* ---- why ---- */
   var why = [
-    ["01", "Static benchmarks decay", "Public tasks leak into training data. Evergreen anchors every task to a pinned commit, checks it against upstream HEAD and the changelog, and rejects anything that already exists."],
-    ["02", "Validity is proven, not assumed", "Each task ships with a Harbor nop run (reward 0) and an oracle run (reward 1), plus mutation testing to show the tests really constrain the behaviour."],
-    ["03", "Trust is verifiable", "Every file is content-hashed into a Merkle root. Anyone can re-derive it with one command and detect silent edits to a task."]
+    ["i.", "Static benchmarks decay", "Public tasks leak into training data. Evergreen anchors every task to a pinned commit, checks it against upstream HEAD and the changelog, and rejects anything that already exists."],
+    ["ii.", "Validity is proven, not assumed", "Each task ships with a Harbor nop run (reward 0) and an oracle run (reward 1), plus mutation testing to show the tests really constrain the behaviour."],
+    ["iii.", "Trust is verifiable", "Every file is content-hashed into a Merkle root. Anyone can re-derive it with one command and detect silent edits to a task."]
   ];
-  set("why-cards", why.map(function (w) { return '<article class="card hover reveal"><div class="ico">' + w[0] + "</div><h3>" + esc(w[1]) + "</h3><p>" + esc(w[2]) + "</p></article>"; }).join(""));
+  set("why-cards", why.map(function (w) { return '<article class="card reveal"><div class="ico">' + w[0] + "</div><h3>" + esc(w[1]) + "</h3><p>" + esc(w[2]) + "</p></article>"; }).join(""));
 
   /* ---- pipeline ---- */
   var accepted = (run.proposals || []).filter(function (p) { return p.status === "accepted"; }).length;
@@ -156,7 +153,7 @@
   }
   if (list && panel) {
     renderList(); renderPanel();
-    list.addEventListener("click", function (e) { var b = e.target.closest("[data-i]"); if (b) { cur = +b.getAttribute("data-i"); renderList(); renderPanel(); } });
+    list.addEventListener("click", function (e) { var b = e.target.closest("[data-i]"); if (b) { cur = +b.getAttribute("data-i"); renderList(); renderPanel(); try { history.replaceState(null, "", "#tasks/" + tasks[cur].slug); } catch (x) {} } });
     panel.addEventListener("click", function (e) {
       var b = e.target.closest("[data-tab]"); if (b) { tab = b.getAttribute("data-tab"); renderPanel(); return; }
       var c = e.target.closest("[data-copy]"); if (c) copyText(c.getAttribute("data-copy"), c);
@@ -178,7 +175,7 @@
         return "<td>" + (g ? '<span class="cell ' + (g.ok ? "ok" : "bad") + '" title="' + esc(g.detail) + '">' + (g.ok ? "&#10003;" : "&#10007;") + "</span>" : '<span class="cell na">-</span>') + "</td>";
       }).join("") + "</tr>";
     }).join("") + "</tbody></table>");
-  set("mutation", tasks.map(function (t) { var s = (t.mutation && t.mutation.score) || 0; return '<div class="bar"><span class="mono small">' + esc(t.slug.replace("click-", "")) + '</span><div class="track"><i data-w="' + s * 100 + '"></i></div><b>' + pct(s) + "</b></div>"; }).join("") +
+  set("mutation", tasks.map(function (t) { var s = (t.mutation && t.mutation.score) || 0; return '<div class="mbar"><span class="mono small">' + esc(t.slug.replace("click-", "")) + '</span><div class="track"><i data-w="' + s * 100 + '"></i></div><b>' + pct(s) + "</b></div>"; }).join("") +
     '<p class="fine">Gate threshold: ' + pct((meta.thresholds || {}).mutation_score || 0) + " mutants killed.</p>");
   var dv = run.diversity || {}, labels = dv.labels || [], pm = dv.patch || {};
   function heat(v, self) { if (self) return '<span class="heat" style="background:var(--surface-2);color:var(--faint)">self</span>'; var a = Math.min(1, v / 0.45); return '<span class="heat" style="background:color-mix(in srgb,var(--warn) ' + Math.round(a * 70) + '%,var(--surface-2))">' + v.toFixed(2) + "</span>"; }
@@ -227,6 +224,6 @@
   if (reduced) $$("[data-w]").forEach(function (b) { b.style.width = b.getAttribute("data-w") + "%"; });
 
   /* ---- deep link: #tasks/<slug> ---- */
-  var m2 = /^#tasks\/(.+)$/.exec(location.hash);
-  if (m2) { tasks.forEach(function (t, i) { if (t.slug === m2[1]) { cur = i; renderList(); renderPanel(); } }); }
+  var m2 = /^#(?:tasks\/)?(.+)$/.exec(location.hash);
+  if (m2 && list && panel) { tasks.forEach(function (t, i) { if (t.slug === m2[1]) { cur = i; renderList(); renderPanel(); } }); }
 })();
