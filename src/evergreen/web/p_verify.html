@@ -1,0 +1,23 @@
+    <section class="page-hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap reveal"><span class="eyebrow">Live verification</span><h1>Don't trust the report. <span class="grad">Recompute it.</span></h1><p class="lead">This page pulls the task files straight from GitHub, hashes every one of them in your browser and checks them against the signed manifest. Edit a single byte of a hidden test and the proof breaks.</p></div>
+    </section>
+    <section class="section" id="verify">
+      <div class="wrap">
+        <div class="vbox reveal">
+          <div class="v-actions">
+            <button class="btn primary" id="v-run" type="button">Verify all tasks now <span class="arr">&rarr;</span></button>
+            <button class="btn ghost" id="v-tamper" type="button">Simulate tampering</button>
+            <span class="fine" style="margin:0">Reads the latest commit via the GitHub API. Nothing is uploaded.</span>
+          </div>
+          <div class="v-sum" id="v-sum">Ready. Click verify to recompute the Merkle root from the repository.</div>
+          <div class="scroll" id="v-out"></div>
+        </div>
+        <div class="grid3 v-how">
+          <article class="card reveal"><div class="ico">i.</div><h3>Hash every file</h3><p>Each task folder is hashed as sorted relative path plus file bytes with SHA-256, exactly like the Python packager.</p></article>
+          <article class="card reveal"><div class="ico">ii.</div><h3>Roll up to one root</h3><p>The per-task digests are combined into a single Merkle root that is recorded in tasks/MANIFEST.json and attested by CI.</p></article>
+          <article class="card reveal"><div class="ico">iii.</div><h3>Prove it on your machine</h3><p>The same check runs with one command: pip install -e . and evergreen verify-manifest.</p></article>
+        </div>
+      </div>
+    </section>
+    <script src="assets/verify.js" defer></script>
