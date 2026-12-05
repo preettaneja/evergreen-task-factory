@@ -36,7 +36,7 @@ def dockerfile(cfg: Config) -> str:
 FROM {r.python_image}
 
 RUN apt-get update \\
- && apt-get install -y --no-install-recommends git ca-certificates \\
+ && apt-get install -y --no-install-recommends git less ca-certificates \\
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
