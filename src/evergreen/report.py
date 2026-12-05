@@ -52,7 +52,7 @@ def markdown(payload: dict) -> str:
     out = [f"# Evergreen run report", "",
            f"- Source: `{m['repo']}` @ `{m['tag']}` (`{m['commit'][:10]}`); upstream HEAD `{m['upstream_head'][:10]}`",
            f"- Generated: {m['generated_at']} with `{m['provider']}` / `{m['model']}`",
-           f"- Baseline: {payload['baseline']['stable_passing']} stable passing tests, {payload['baseline']['flaky']} flaky",
+           f"- Baseline: {payload['baseline']['stable_passing']} stable passing tests, {payload['baseline']['flaky']} flaky, {payload['baseline'].get('env_sensitive', 0)} host-dependent (excluded)",
            f"- Merkle root: `{payload['manifest']['merkle_root']}`", "", "## Tasks", "",
            "| Task | Category | Difficulty | Feature tests | nop | oracle | Mutation | Alignment |",
            "|---|---|---|---|---|---|---|---|"]
