@@ -1,0 +1,11 @@
+    <section class="page-hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap reveal"><span class="eyebrow">Provenance</span><h1>Tamper-evident <span class="grad">by construction</span></h1><p class="lead">Each task folder is content-hashed and rolled into one root. Change a test, patch or instruction and verification fails.</p></div>
+    </section>
+    <section class="section" id="provenance">
+      <div class="wrap">
+        <div class="card reveal"><h3>Merkle root</h3><div class="root" id="root"></div><div class="scroll" id="digests"></div>
+          <pre class="code" id="verify-cmd"><code>pip install -e . &amp;&amp; evergreen verify-manifest</code></pre></div>
+        <div class="card reveal"><h3>Model usage in this run</h3><div class="scroll" id="llm"></div></div>
+      </div>
+    </section>
