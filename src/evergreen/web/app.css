@@ -204,3 +204,12 @@ main { animation: page-in .5s cubic-bezier(.2,.7,.2,1) both; } @keyframes page-i
   .section { padding: 60px 0; } .hero { padding-top: 56px; } .page-hero { padding: 52px 0 40px; } .f-row { grid-template-columns: 1fr 1fr 44px; } div.mbar { grid-template-columns: 90px 1fr 52px; } .gate { grid-template-columns: 26px 1fr; } .gate .g-detail { grid-column: 2; }
   #nav-repo span { display: none; } .tp-head, .tp-body { padding-inline: 20px; } .pager-link { grid-template-columns: 1fr auto; } .pager-link span { grid-column: 1 / -1; }
 }
+
+/* live verifier */
+.vbox { border: 1px solid var(--rule-strong); background: var(--surface); padding: 28px; margin-bottom: 56px; }
+.v-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 22px; }
+.btn:disabled { opacity: .5; cursor: wait; transform: none; box-shadow: none; }
+.v-sum { border: 1px dashed var(--rule); padding: 16px 18px; margin-bottom: 22px; color: var(--muted); }
+.v-sum.ok { border: 1px solid var(--accent); background: var(--accent-soft); color: var(--text); }
+.v-sum.bad { border: 1px solid var(--stamp); color: var(--text); background: color-mix(in srgb, var(--stamp) 8%, transparent); }
+tr.v-bad td { color: var(--stamp); }
