@@ -1,0 +1,59 @@
+#!model: claude-sonnet-5-5
+#!provider: claude-code-session
+#!provenance: authored by the model in an interactive session acting as the proposer backend; the novelty and diversity gates are deterministic code run on replay
+### PROPOSAL
+slug: click-duration-type
+title: A click.Duration parameter type for human-friendly time spans
+category: parameter-type
+target_files: src/click/types.py, src/click/__init__.py
+symbols: Duration
+summary: Convert strings such as 1h30m or 250ms into datetime.timedelta values with a documented grammar and rounding rule.
+### PROPOSAL
+slug: click-deprecated-options
+title: Deprecation warnings for options
+category: cross-parameter-rule
+target_files: src/click/core.py
+symbols: deprecated
+summary: Mark an option deprecated so that using it prints a warning.
+### PROPOSAL
+slug: click-option-exclusive-with
+title: Mutually exclusive options via exclusive_with
+category: cross-parameter-rule
+target_files: src/click/core.py
+symbols: exclusive_with
+summary: Let an option name parameters it cannot be combined with and fail with a usage error when both are explicitly supplied.
+### PROPOSAL
+slug: click-bytesize-type
+title: A click.ByteSize parameter type for sizes such as 10MB or 1.5GiB
+category: parameter-type
+target_files: src/click/types.py, src/click/__init__.py
+symbols: ByteSize
+summary: Convert strings such as 10MB or 1.5GiB into an integer number of bytes with decimal and binary units.
+### PROPOSAL
+slug: click-group-aliases
+title: Command aliases for groups
+category: command-dispatch
+target_files: src/click/core.py
+symbols: aliases
+summary: Register extra names that resolve to a group command, show them in help and reject name collisions.
+### PROPOSAL
+slug: click-choice-enum
+title: Choice accepting enums
+category: parameter-type
+target_files: src/click/types.py
+symbols: get_invalid_choice_message
+summary: Allow a Choice parameter to be built from an enum and customize its invalid-choice message.
+### PROPOSAL
+slug: click-prompt-max-attempts
+title: Bounded retries for click.prompt via max_attempts
+category: interactive-io
+target_files: src/click/termui.py
+symbols: max_attempts
+summary: Abort a prompt after a fixed number of invalid answers or failed confirmations instead of looping forever.
+### PROPOSAL
+slug: click-option-help-group
+title: Grouped option sections in help via help_group
+category: help-rendering
+target_files: src/click/core.py
+symbols: help_group
+summary: Render options that share a help_group under their own named sections of the help output.
