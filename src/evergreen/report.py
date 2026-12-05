@@ -23,11 +23,17 @@ def _harbor(cfg: Config) -> dict | None:
     """Merge reports/harbor-*.json (written by CI) into {tasks: {slug: {nop, oracle}}}."""
     merged: dict[str, dict] = {}
     for f in sorted(cfg.reports_dir.glob("harbor-*.json")):
+        if f.name == "harbor-meta.json":
+            continue
         try:
             rows = json.loads(f.read_text())
         except ValueError:
             continue
+        if not isinstance(rows, list):
+            continue
         for r in rows:
+            if not isinstance(r, dict) or "task" not in r:
+                continue
             vals = r.get("rewards") or []
             merged.setdefault(r["task"], {})[r["kind"]] = vals[0] if len(vals) == 1 else None
     if not merged:
