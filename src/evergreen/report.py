@@ -86,6 +86,7 @@ PAGES = [
     ("tasks", "Tasks | Evergreen", "Browse every generated Harbor task: instruction, reference patch, hidden tests and validation trail."),
     ("evidence", "Evidence | Evergreen", "Gate matrix, mutation scores, task diversity and Harbor container validation for the latest run."),
     ("provenance", "Provenance | Evergreen", "Merkle root, per-task digests and model usage that make the run tamper-evident."),
+    ("verify", "Verify | Evergreen", "Recompute every task digest and the Merkle root in your browser straight from GitHub."),
 ]
 
 
@@ -113,7 +114,7 @@ def write_all(cfg: Config, run: dict) -> None:
         for k in keys:
             html = html.replace("{{A_%s}}" % k, ' class="active" aria-current="page"' if k == key else "")
         (docs / f"{key}.html").write_text(html)
-    for name in ("app.css", "app.js"):
+    for name in ("app.css", "app.js", "verify.js"):
         shutil.copyfile(str(web / name), docs / "assets" / name)
     (docs / "data.js").write_text("window.EVERGREEN = " + json.dumps(payload, separators=(",", ":")).replace("</", "<\\/") + ";\n")
     (docs / ".nojekyll").write_text("")
