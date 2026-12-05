@@ -80,6 +80,15 @@ def markdown(payload: dict) -> str:
     return "\n".join(out) + "\n"
 
 
+PAGES = [
+    ("index", "Evergreen | Verified, contamination-resistant coding tasks for Harbor", "Evergreen turns a real repository into validated Harbor task packages: novelty-checked, mutation-tested, reproducible and tamper-evident."),
+    ("pipeline", "Pipeline | Evergreen", "How Evergreen turns a pinned commit into a sealed Harbor task package in eight stages."),
+    ("tasks", "Tasks | Evergreen", "Browse every generated Harbor task: instruction, reference patch, hidden tests and validation trail."),
+    ("evidence", "Evidence | Evergreen", "Gate matrix, mutation scores, task diversity and Harbor container validation for the latest run."),
+    ("provenance", "Provenance | Evergreen", "Merkle root, per-task digests and model usage that make the run tamper-evident."),
+]
+
+
 def write_all(cfg: Config, run: dict) -> None:
     payload = build_payload(cfg, run)
     cfg.reports_dir.mkdir(exist_ok=True)
@@ -88,7 +97,22 @@ def write_all(cfg: Config, run: dict) -> None:
     docs = cfg.root / "docs"
     web = resources.files("evergreen") / "web"
     (docs / "assets").mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(str(web / "index.html"), docs / "index.html")
+    for stale in docs.glob("*.html"):
+        stale.unlink()
+    shell = (web / "_shell.html").read_text()
+    keys = [p[0] for p in PAGES]
+    for i, (key, title, desc) in enumerate(PAGES):
+        html = shell.replace("{{CONTENT}}", (web / f"p_{key}.html").read_text())
+        pager = ""
+        if key != "index" and i + 1 < len(PAGES):
+            nxt = PAGES[i + 1]
+            pager = ('    <section class="pager"><div class="wrap"><a class="pager-link" href="%s.html"><span>Next</span><b>%s</b>'
+                     '<i aria-hidden="true">&rarr;</i></a></div></section>' % (nxt[0], nxt[1].split(" | ")[0]))
+        html = html.replace("{{PAGER}}", pager)
+        html = html.replace("{{TITLE}}", title).replace("{{DESC}}", desc).replace("{{PAGE}}", key).replace("{{FILE}}", f"{key}.html")
+        for k in keys:
+            html = html.replace("{{A_%s}}" % k, ' class="active" aria-current="page"' if k == key else "")
+        (docs / f"{key}.html").write_text(html)
     for name in ("app.css", "app.js"):
         shutil.copyfile(str(web / name), docs / "assets" / name)
     (docs / "data.js").write_text("window.EVERGREEN = " + json.dumps(payload, separators=(",", ":")).replace("</", "<\\/") + ";\n")
