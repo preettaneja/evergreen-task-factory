@@ -1,0 +1,34 @@
+# Evergreen task factory configuration. Everything the pipeline decides is driven from here.
+
+[repo]
+name = "pallets/click"
+url = "https://github.com/pallets/click.git"
+tag = "8.5.1"
+commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"   # full 40-char hash recorded into every task.toml
+package = "click"
+src_dir = "src/click"
+tests_dir = "tests"
+license = "BSD-3-Clause"
+python_image = "python:3.12-slim-bookworm"
+pytest_version = "9.2.0"
+
+[factory]
+tasks = 5                  # distinct tasks required by the brief
+max_repair_rounds = 3      # self-repair attempts per task
+mutation_cap = 40          # max mutants per task
+mutation_seed = 1337
+
+[thresholds]
+mutation_score = 0.60      # killed / total mutants on lines touched by the reference solution
+alignment = 0.90           # share of test-asserted facts that the instruction actually specifies
+max_text_similarity = 0.45 # cosine similarity ceiling between any two task descriptions
+min_feature_tests = 4      # fail_to_pass tests required per task
+
+[llm]
+provider = "replay"        # replay | anthropic | openai
+model = "claude-sonnet-5-5"
+max_tokens = 8000
+max_calls = 40             # hard budget guard for live runs
+
+[site]
+github = "preettaneja/evergreen-task-factory"
