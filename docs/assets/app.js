@@ -62,7 +62,7 @@
 
   var fs = $("#foot-status"); if (fs) { fs.textContent = allOk ? "all gates passing" : "needs attention"; }
   var ex = [["Pipeline", "pipeline.html", "How a pinned commit becomes a sealed Harbor package, stage by stage."], ["Tasks", "tasks.html", "The instruction, patch and hidden tests of every generated task."],
-    ["Evidence", "evidence.html", "Gate matrix, mutation scores, diversity and container validation."], ["Provenance", "provenance.html", "Merkle root, digests and model usage, re-verifiable with one command."]];
+    ["Arena", "arena.html", "Run a patch against the hidden tests in your browser, then try to break it with mutants."], ["Evidence", "evidence.html", "Gate matrix, mutation scores, diversity and container validation."], ["Provenance", "provenance.html", "Merkle root, digests and model usage, re-verifiable with one command."]];
   set("explore-cards", ex.map(function (x, i) { return '<a class="reveal" href="' + x[1] + '"><span class="n">0' + (i + 1) + "</span><h3>" + x[0] + "</h3><p>" + esc(x[2]) + "</p><i>&rarr;</i></a>"; }).join(""));
 
   /* ---- why ---- */

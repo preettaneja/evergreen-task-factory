@@ -5,7 +5,7 @@
     "tag": "8.5.1",
     "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
     "upstream_head": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
-    "generated_at": "2026-12-05T12:33:59+00:00",
+    "generated_at": "2026-12-05T12:54:43+00:00",
     "provider": "replay",
     "model": "claude-sonnet-5-5",
     "python": "3.12.16",
