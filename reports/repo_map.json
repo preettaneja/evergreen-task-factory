@@ -1,0 +1,680 @@
+{
+  "modules": {
+    "src/click/__init__.py": {
+      "classes": {},
+      "functions": []
+    },
+    "src/click/_compat.py": {
+      "classes": {
+        "_NonClosingTextIOWrapper": [
+          "__init__(stream, encoding, errors, force_readable, force_writable, **extra)",
+          "isatty()"
+        ],
+        "_FixupStream": [
+          "__init__(stream, force_readable, force_writable)",
+          "read1(size)",
+          "readable()",
+          "writable()",
+          "seekable()"
+        ],
+        "_AtomicFile": [
+          "__init__(f, tmp_filename, real_filename)",
+          "name()",
+          "close(delete)"
+        ]
+      },
+      "functions": [
+        "is_ascii_encoding(encoding)",
+        "get_best_encoding(stream)",
+        "get_binary_stdin()",
+        "get_binary_stdout()",
+        "get_binary_stderr()",
+        "get_text_stdin(encoding, errors)",
+        "get_text_stdout(encoding, errors)",
+        "get_text_stderr(encoding, errors)",
+        "open_stream(filename, mode, encoding, errors, atomic)",
+        "strip_ansi(value)",
+        "should_strip_ansi(stream, color)",
+        "term_len(x)",
+        "isatty(stream)"
+      ]
+    },
+    "src/click/_termui_impl.py": {
+      "classes": {
+        "ProgressBar": [
+          "__init__(iterable, length, fill_char, empty_char, bar_template, info_sep, hidden, show_eta, show_percent, show_pos, item_show_func, label, file, color, update_min_steps, width)",
+          "render_finish()",
+          "pct()",
+          "time_per_iteration()",
+          "eta()",
+          "format_eta()",
+          "format_pos()",
+          "format_pct()",
+          "format_bar()",
+          "format_progress_line()",
+          "render_progress()",
+          "make_step(n_steps)",
+          "update(n_steps, current_item)",
+          "finish()",
+          "generator()"
+        ],
+        "_PagerWriter": [
+          "__init__(stream, color)",
+          "write(text)",
+          "writelines(lines)",
+          "flush()",
+          "close()"
+        ],
+        "Editor": [
+          "__init__(editor, env, require_save, extension)",
+          "get_editor()",
+          "edit_files(filenames)",
+          "edit(text)",
+          "edit(text)",
+          "edit(text)"
+        ]
+      },
+      "functions": [
+        "get_pager_file(color)",
+        "open_url(url, wait, locate)"
+      ]
+    },
+    "src/click/_textwrap.py": {
+      "classes": {
+        "TextWrapper": [
+          "extra_indent(indent)",
+          "indent_only(text)"
+        ]
+      },
+      "functions": []
+    },
+    "src/click/_utils.py": {
+      "classes": {
+        "Sentinel": []
+      },
+      "functions": []
+    },
+    "src/click/_winconsole.py": {
+      "classes": {
+        "_WindowsConsoleRawIOBase": [
+          "__init__(handle)",
+          "isatty()"
+        ],
+        "_WindowsConsoleReader": [
+          "readable()",
+          "readinto(b)"
+        ],
+        "_WindowsConsoleWriter": [
+          "writable()",
+          "write(b)"
+        ],
+        "ConsoleStream": [
+          "__init__(text_stream, byte_stream)",
+          "name()",
+          "write(x)",
+          "writelines(lines)",
+          "isatty()"
+        ]
+      },
+      "functions": []
+    },
+    "src/click/core.py": {
+      "classes": {
+        "ParameterSource": [],
+        "Context": [
+          "__init__(command, parent, info_name, obj, auto_envvar_prefix, default_map, terminal_width, max_content_width, resilient_parsing, allow_extra_args, allow_interspersed_args, ignore_unknown_options, help_option_names, token_normalize_func, color, show_default)",
+          "protected_args()",
+          "to_info_dict()",
+          "scope(cleanup)",
+          "meta()",
+          "make_formatter()",
+          "with_resource(context_manager)",
+          "call_on_close(f)",
+          "close()",
+          "command_path()",
+          "find_root()",
+          "find_object(object_type)",
+          "ensure_object(object_type)",
+          "lookup_default(name, call)",
+          "lookup_default(name, call)",
+          "lookup_default(name, call)",
+          "fail(message)",
+          "abort()",
+          "exit(code)",
+          "get_usage()",
+          "get_help()",
+          "invoke(callback, *args, **kwargs)",
+          "invoke(callback, *args, **kwargs)",
+          "invoke(callback, *args, **kwargs)",
+          "forward(cmd, *args, **kwargs)",
+          "set_parameter_source(name, source)",
+          "get_parameter_source(name)"
+        ],
+        "Command": [
+          "__init__(name, context_settings, callback, params, help, epilog, short_help, options_metavar, add_help_option, no_args_is_help, hidden, deprecated)",
+          "to_info_dict(ctx)",
+          "get_usage(ctx)",
+          "get_params(ctx)",
+          "format_usage(ctx, formatter)",
+          "collect_usage_pieces(ctx)",
+          "get_help_option_names(ctx)",
+          "get_help_option(ctx)",
+          "make_parser(ctx)",
+          "get_help(ctx)",
+          "get_short_help_str(limit)",
+          "format_help(ctx, formatter)",
+          "format_help_text(ctx, formatter)",
+          "format_options(ctx, formatter)",
+          "format_arguments(ctx, formatter)",
+          "format_epilog(ctx, formatter)",
+          "make_context(info_name, args, parent, **extra)",
+          "parse_args(ctx, args)",
+          "invoke(ctx)",
+          "shell_complete(ctx, incomplete)",
+          "main(args, prog_name, complete_var, standalone_mode, **extra)",
+          "main(args, prog_name, complete_var, standalone_mode, **extra)",
+          "main(args, prog_name, complete_var, standalone_mode, windows_expand_args, **extra)"
+        ],
+        "_FakeSubclassCheck": [],
+        "_BaseCommand": [],
+        "Group": [
+          "__init__(name, commands, invoke_without_command, no_args_is_help, subcommand_metavar, chain, result_callback, **kwargs)",
+          "to_info_dict(ctx)",
+          "add_command(cmd, name)",
+          "command(__func)",
+          "command(*args, **kwargs)",
+          "command(*args, **kwargs)",
+          "group(__func)",
+          "group(*args, **kwargs)",
+          "group(*args, **kwargs)",
+          "result_callback(replace)",
+          "get_command(ctx, cmd_name)",
+          "list_commands(ctx)",
+          "collect_usage_pieces(ctx)",
+          "format_options(ctx, formatter)",
+          "format_commands(ctx, formatter)",
+          "parse_args(ctx, args)",
+          "invoke(ctx)",
+          "resolve_command(ctx, args)",
+          "shell_complete(ctx, incomplete)"
+        ],
+        "_MultiCommand": [],
+        "CommandCollection": [
+          "__init__(name, sources, **kwargs)",
+          "add_source(group)",
+          "get_command(ctx, cmd_name)",
+          "list_commands(ctx)"
+        ],
+        "Parameter": [
+          "__init__(param_decls, type, required, default, callback, nargs, multiple, metavar, expose_value, is_eager, envvar, shell_complete, deprecated, help)",
+          "to_info_dict()",
+          "human_readable_name()",
+          "make_metavar(ctx)",
+          "get_default(ctx, call)",
+          "get_default(ctx, call)",
+          "get_default(ctx, call)",
+          "add_to_parser(parser, ctx)",
+          "consume_value(ctx, opts)",
+          "type_cast_value(ctx, value)",
+          "value_is_missing(value)",
+          "process_value(ctx, value)",
+          "resolve_envvar_value(ctx)",
+          "value_from_envvar(ctx)",
+          "handle_parse_result(ctx, opts, args)",
+          "get_help_record(ctx)",
+          "get_usage_pieces(ctx)",
+          "get_error_hint(ctx)",
+          "shell_complete(ctx, incomplete)"
+        ],
+        "Option": [
+          "__init__(param_decls, show_default, prompt, confirmation_prompt, prompt_required, hide_input, is_flag, flag_value, multiple, count, allow_from_autoenv, type, help, hidden, show_choices, show_envvar, deprecated, **attrs)",
+          "is_bool_flag()",
+          "flag_activation_value()",
+          "to_info_dict()",
+          "get_default(ctx, call)",
+          "get_error_hint(ctx)",
+          "add_to_parser(parser, ctx)",
+          "get_help_spec(ctx)",
+          "get_help_record(ctx)",
+          "get_help_extra(ctx)",
+          "prompt_for_value(ctx)",
+          "resolve_envvar_value(ctx)",
+          "value_from_envvar(ctx)",
+          "consume_value(ctx, opts)",
+          "process_value(ctx, value)"
+        ],
+        "Argument": [
+          "__init__(param_decls, required, help, **attrs)",
+          "human_readable_name()",
+          "make_metavar(ctx)",
+          "get_usage_pieces(ctx)",
+          "get_help_record(ctx)",
+          "get_error_hint(ctx)",
+          "add_to_parser(parser, ctx)"
+        ]
+      },
+      "functions": [
+        "batch(iterable, batch_size)",
+        "augment_usage_errors(ctx, param)",
+        "iter_params_for_processing(invocation_order, declaration_order)"
+      ]
+    },
+    "src/click/decorators.py": {
+      "classes": {},
+      "functions": [
+        "pass_context(f)",
+        "pass_obj(f)",
+        "make_pass_decorator(object_type, ensure)",
+        "pass_meta_key(key, doc_description)",
+        "command(name)",
+        "command(name, **attrs)",
+        "command(name, **attrs)",
+        "command(name, **attrs)",
+        "command(name, **attrs)",
+        "group(name)",
+        "group(name, **attrs)",
+        "group(name, **attrs)",
+        "group(name, **attrs)",
+        "group(name, **attrs)",
+        "argument(*param_decls, **attrs)",
+        "option(*param_decls, **attrs)",
+        "confirmation_option(*param_decls, **kwargs)",
+        "password_option(*param_decls, **kwargs)",
+        "version_option(version, package_name, prog_name, message, *param_decls, **kwargs)",
+        "custom_version_option(callback, *param_decls, **kwargs)",
+        "help_option(*param_decls, **kwargs)"
+      ]
+    },
+    "src/click/exceptions.py": {
+      "classes": {
+        "ClickException": [
+          "__init__(message)",
+          "format_message()",
+          "show(file)"
+        ],
+        "UsageError": [
+          "__init__(message, ctx)",
+          "show(file)"
+        ],
+        "BadParameter": [
+          "__init__(message, ctx, param, param_hint)",
+          "format_message()"
+        ],
+        "MissingParameter": [
+          "__init__(message, ctx, param, param_hint, param_type)",
+          "format_message()"
+        ],
+        "NoSuchOption": [
+          "__init__(option_name, message, possibilities, ctx)",
+          "format_message()"
+        ],
+        "NoSuchCommand": [
+          "__init__(command_name, message, possibilities, ctx)",
+          "format_message()"
+        ],
+        "BadOptionUsage": [
+          "__init__(option_name, message, ctx)"
+        ],
+        "BadArgumentUsage": [],
+        "NoArgsIsHelpError": [
+          "__init__(ctx)",
+          "show(file)"
+        ],
+        "FileError": [
+          "__init__(filename, hint)",
+          "format_message()"
+        ],
+        "Abort": [],
+        "Exit": [
+          "__init__(code)"
+        ]
+      },
+      "functions": []
+    },
+    "src/click/formatting.py": {
+      "classes": {
+        "HelpFormatter": [
+          "__init__(indent_increment, width, max_width)",
+          "write(string)",
+          "indent()",
+          "dedent()",
+          "write_usage(prog, args, prefix)",
+          "write_heading(heading)",
+          "write_paragraph()",
+          "write_text(text)",
+          "write_dl(rows, col_max, col_spacing)",
+          "section(name)",
+          "indentation()",
+          "getvalue()"
+        ]
+      },
+      "functions": [
+        "measure_table(rows)",
+        "iter_rows(rows, col_count)",
+        "wrap_text(text, width, initial_indent, subsequent_indent, preserve_paragraphs)",
+        "join_options(options)"
+      ]
+    },
+    "src/click/globals.py": {
+      "classes": {},
+      "functions": [
+        "get_current_context(silent)",
+        "get_current_context(silent)",
+        "get_current_context(silent)",
+        "push_context(ctx)",
+        "pop_context()",
+        "resolve_color_default(color)"
+      ]
+    },
+    "src/click/parser.py": {
+      "classes": {
+        "_Option": [
+          "__init__(obj, opts, dest, action, nargs, const)",
+          "takes_value()",
+          "process(value, state)"
+        ],
+        "_Argument": [
+          "__init__(obj, dest, nargs)",
+          "process(value, state)"
+        ],
+        "_ParsingState": [
+          "__init__(rargs)"
+        ],
+        "_OptionParser": [
+          "__init__(ctx)",
+          "add_option(obj, opts, dest, action, nargs, const)",
+          "add_argument(obj, dest, nargs)",
+          "parse_args(args)"
+        ]
+      },
+      "functions": []
+    },
+    "src/click/shell_completion.py": {
+      "classes": {
+        "CompletionItem": [
+          "__init__(value, type, help, **kwargs)"
+        ],
+        "_SourceVarsDict": [],
+        "ShellComplete": [
+          "__init__(cli, ctx_args, prog_name, complete_var)",
+          "func_name()",
+          "source_vars()",
+          "source()",
+          "get_completion_args()",
+          "get_completions(args, incomplete)",
+          "format_completion(item)",
+          "complete()"
+        ],
+        "BashComplete": [
+          "source()",
+          "get_completion_args()",
+          "format_completion(item)"
+        ],
+        "ZshComplete": [
+          "get_completion_args()",
+          "format_completion(item)"
+        ],
+        "FishComplete": [
+          "get_completion_args()",
+          "format_completion(item)"
+        ],
+        "PowerShellComplete": [
+          "get_completion_args()",
+          "format_completion(item)"
+        ]
+      },
+      "functions": [
+        "shell_complete(cli, ctx_args, prog_name, complete_var, instruction)",
+        "add_completion_class(name)",
+        "get_completion_class(shell)",
+        "get_completion_class(shell)",
+        "get_completion_class(shell)",
+        "get_completion_class(shell)",
+        "get_completion_class(shell)",
+        "split_arg_string(string)"
+      ]
+    },
+    "src/click/termui.py": {
+      "classes": {},
+      "functions": [
+        "hidden_prompt_func(prompt)",
+        "prompt(text, default, hide_input, confirmation_prompt, type, value_proc, prompt_suffix, show_default, err, show_choices)",
+        "prompt(text, default, hide_input, confirmation_prompt, type, value_proc, prompt_suffix, show_default, err, show_choices)",
+        "prompt(text, default, hide_input, confirmation_prompt, type, value_proc, prompt_suffix, show_default, err, show_choices)",
+        "confirm(text, default, abort, prompt_suffix, show_default, err)",
+        "get_pager_file(color)",
+        "echo_via_pager(text_or_generator, color)",
+        "progressbar(length, label, hidden, show_eta, show_percent, show_pos, fill_char, empty_char, bar_template, info_sep, width, file, color, update_min_steps)",
+        "progressbar(iterable, length, label, hidden, show_eta, show_percent, show_pos, item_show_func, fill_char, empty_char, bar_template, info_sep, width, file, color, update_min_steps)",
+        "progressbar(iterable, length, label, hidden, show_eta, show_percent, show_pos, item_show_func, fill_char, empty_char, bar_template, info_sep, width, file, color, update_min_steps)",
+        "clear()",
+        "style(text, fg, bg, bold, dim, underline, overline, italic, blink, reverse, strikethrough, reset)",
+        "unstyle(text)",
+        "secho(message, file, nl, err, color, **styles)",
+        "edit(text, editor, env, require_save, extension)",
+        "edit(text, editor, env, require_save, extension)",
+        "edit(text, editor, env, require_save, extension, filename)",
+        "edit(text, editor, env, require_save, extension, filename)",
+        "launch(url, wait, locate)",
+        "getchar(echo)",
+        "raw_terminal()",
+        "pause(info, err)"
+      ]
+    },
+    "src/click/testing.py": {
+      "classes": {
+        "EchoingStdin": [
+          "__init__(input, output)",
+          "read(n)",
+          "read1(n)",
+          "readline(n)",
+          "readlines()"
+        ],
+        "_FDCapture": [
+          "__init__(targetfd)",
+          "start()",
+          "stop()"
+        ],
+        "BytesIOCopy": [
+          "__init__(copy_to)",
+          "flush()",
+          "write(b)"
+        ],
+        "StreamMixer": [
+          "__init__()"
+        ],
+        "_NamedTextIOWrapper": [
+          "__init__(buffer, name, mode, **kwargs)",
+          "close()",
+          "fileno()",
+          "name()",
+          "mode()"
+        ],
+        "Result": [
+          "__init__(runner, stdout_bytes, stderr_bytes, output_bytes, return_value, exit_code, exception, exc_info)",
+          "output()",
+          "stdout()",
+          "stderr()"
+        ],
+        "CliRunner": [
+          "__init__(charset, env, echo_stdin, catch_exceptions, capture)",
+          "get_default_prog_name(cli)",
+          "make_env(overrides)",
+          "isolation(input, env, color)",
+          "invoke(cli, args, input, env, catch_exceptions, color, **extra)",
+          "isolated_filesystem(temp_dir)"
+        ]
+      },
+      "functions": [
+        "make_input_stream(input, charset)"
+      ]
+    },
+    "src/click/types.py": {
+      "classes": {
+        "ParamTypeInfoDict": [],
+        "ParamType": [
+          "to_info_dict()",
+          "get_metavar(param, ctx)",
+          "get_missing_message(param, ctx)",
+          "convert(value, param, ctx)",
+          "split_envvar_value(rv)",
+          "fail(message, param, ctx)",
+          "shell_complete(ctx, param, incomplete)"
+        ],
+        "CompositeParamType": [
+          "arity()"
+        ],
+        "FuncParamType": [
+          "__init__(func)",
+          "to_info_dict()",
+          "convert(value, param, ctx)"
+        ],
+        "UnprocessedParamType": [
+          "convert(value, param, ctx)"
+        ],
+        "StringParamType": [
+          "convert(value, param, ctx)"
+        ],
+        "Choice": [
+          "__init__(choices, case_sensitive)",
+          "to_info_dict()",
+          "normalize_choice(choice, ctx)",
+          "get_metavar(param, ctx)",
+          "get_missing_message(param, ctx)",
+          "convert(value, param, ctx)",
+          "get_invalid_choice_message(value, ctx)",
+          "shell_complete(ctx, param, incomplete)"
+        ],
+        "DateTimeInfoDict": [],
+        "DateTime": [
+          "__init__(formats)",
+          "to_info_dict()",
+          "get_metavar(param, ctx)",
+          "convert(value, param, ctx)"
+        ],
+        "_NumberParamTypeBase": [
+          "convert(value, param, ctx)"
+        ],
+        "_NumberRangeBase": [
+          "__init__(min, max, min_open, max_open, clamp)",
+          "to_info_dict()",
+          "convert(value, param, ctx)"
+        ],
+        "IntParamType": [],
+        "IntRange": [],
+        "FloatParamType": [],
+        "FloatRange": [
+          "__init__(min, max, min_open, max_open, clamp)"
+        ],
+        "BoolParamType": [
+          "str_to_bool(value)",
+          "convert(value, param, ctx)"
+        ],
+        "UUIDParameterType": [
+          "convert(value, param, ctx)"
+        ],
+        "FileInfoDict": [],
+        "File": [
+          "__init__(mode, encoding, errors, lazy, atomic)",
+          "to_info_dict()",
+          "resolve_lazy_flag(value)",
+          "convert(value, param, ctx)",
+          "shell_complete(ctx, param, incomplete)"
+        ],
+        "PathInfoDict": [],
+        "Path": [
+          "__init__(exists, file_okay, dir_okay, writable, readable, resolve_path, allow_dash, path_type, executable)",
+          "to_info_dict()",
+          "coerce_path_result(value)",
+          "convert(value, param, ctx)",
+          "shell_complete(ctx, param, incomplete)"
+        ],
+        "TupleInfoDict": [],
+        "Tuple": [
+          "__init__(types)",
+          "to_info_dict()",
+          "name()",
+          "arity()",
+          "convert(value, param, ctx)"
+        ],
+        "OptionHelpExtra": []
+      },
+      "functions": [
+        "convert_type(ty, default)",
+        "convert_type(ty, default)",
+        "convert_type(ty, default)",
+        "convert_type(ty, default)"
+      ]
+    },
+    "src/click/utils.py": {
+      "classes": {
+        "_LazyFile": [
+          "__init__(filename, mode, encoding, errors, atomic)",
+          "open()",
+          "close()",
+          "close_intelligently()"
+        ],
+        "_KeepOpenFile": [
+          "__init__(file)"
+        ],
+        "_PacifyFlushWrapper": [
+          "__init__(wrapped)",
+          "flush()"
+        ]
+      },
+      "functions": [
+        "make_str(value)",
+        "echo(message, file, nl, err, color)",
+        "open_file(filename, mode, encoding, errors, lazy, atomic)",
+        "format_filename(filename, shorten)",
+        "get_app_dir(app_name, roaming, force_posix)"
+      ]
+    }
+  },
+  "tests": {
+    "tests/test_abort_interrupt.py": 4,
+    "tests/test_arguments.py": 43,
+    "tests/test_basic.py": 42,
+    "tests/test_chain.py": 9,
+    "tests/test_command_decorators.py": 5,
+    "tests/test_commands.py": 31,
+    "tests/test_compat.py": 12,
+    "tests/test_context.py": 32,
+    "tests/test_custom_classes.py": 6,
+    "tests/test_defaults.py": 17,
+    "tests/test_deprecations.py": 4,
+    "tests/test_exceptions/test_FileError.py": 1,
+    "tests/test_formatting.py": 23,
+    "tests/test_imports.py": 1,
+    "tests/test_info_dict.py": 8,
+    "tests/test_normalization.py": 3,
+    "tests/test_options.py": 106,
+    "tests/test_parser.py": 3,
+    "tests/test_shell_completion.py": 38,
+    "tests/test_stream_lifecycle.py": 27,
+    "tests/test_termui.py": 65,
+    "tests/test_testing.py": 47,
+    "tests/test_types/test_Choice.py": 1,
+    "tests/test_types/test_File.py": 1,
+    "tests/test_types/test_FloatRange.py": 3,
+    "tests/test_types/test_FuncParamType.py": 1,
+    "tests/test_types/test_IntRange.py": 2,
+    "tests/test_types/test_ParamType.py": 2,
+    "tests/test_types/test_Path.py": 6,
+    "tests/test_types/test_convert_type.py": 5,
+    "tests/test_utils/test_KeepOpenFile.py": 1,
+    "tests/test_utils/test_LazyFile.py": 1,
+    "tests/test_utils/test__detect_program_name.py": 1,
+    "tests/test_utils/test__expand_args.py": 1,
+    "tests/test_utils/test_confirm.py": 4,
+    "tests/test_utils/test_echo.py": 6,
+    "tests/test_utils/test_echo_via_pager.py": 3,
+    "tests/test_utils/test_format_filename.py": 1,
+    "tests/test_utils/test_make_default_short_help.py": 1,
+    "tests/test_utils/test_open_file.py": 8,
+    "tests/test_utils/test_prompt.py": 6,
+    "tests/test_utils/test_sentinel.py": 3,
+    "tests/test_utils/test_style.py": 4
+  },
+  "identifier_count": 1396
+}

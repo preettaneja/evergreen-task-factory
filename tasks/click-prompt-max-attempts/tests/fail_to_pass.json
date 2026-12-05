@@ -1,0 +1,15 @@
+[
+ "tests/test_prompt_max_attempts.py::test_a_single_attempt_aborts_on_the_first_invalid_value",
+ "tests/test_prompt_max_attempts.py::test_a_valid_first_answer_never_counts",
+ "tests/test_prompt_max_attempts.py::test_abort_exception_type",
+ "tests/test_prompt_max_attempts.py::test_aborts_after_the_limit_and_shows_the_last_error",
+ "tests/test_prompt_max_attempts.py::test_confirmation_mismatches_count_as_failures",
+ "tests/test_prompt_max_attempts.py::test_conversion_errors_and_mismatches_share_one_counter",
+ "tests/test_prompt_max_attempts.py::test_default_is_unlimited",
+ "tests/test_prompt_max_attempts.py::test_empty_answer_with_default_is_not_a_failure",
+ "tests/test_prompt_max_attempts.py::test_empty_answer_without_default_asks_again_without_counting",
+ "tests/test_prompt_max_attempts.py::test_matching_confirmation_after_a_failure_succeeds",
+ "tests/test_prompt_max_attempts.py::test_non_positive_limits_raise_before_prompting[-1]",
+ "tests/test_prompt_max_attempts.py::test_non_positive_limits_raise_before_prompting[0]",
+ "tests/test_prompt_max_attempts.py::test_valid_answer_within_the_limit_is_returned"
+]

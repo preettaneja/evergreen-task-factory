@@ -1,0 +1,150 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..0983ca9 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,13 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -590,6 +592,119 @@ class DateTime(ParamType[datetime]):
+         return "DateTime"
+ 
+ 
++class DurationInfoDict(ParamTypeInfoDict):
++    default_unit: str | None
++
++
++#: Microseconds per supported duration unit.
++_DURATION_UNITS: dict[str, int] = {
++    "ms": 1_000,
++    "s": 1_000_000,
++    "m": 60_000_000,
++    "h": 3_600_000_000,
++    "d": 86_400_000_000,
++    "w": 604_800_000_000,
++}
++_DURATION_PART = re.compile(r"\s*([0-9]+(?:\.[0-9]+)?)\s*(ms|[wdhms])\s*", re.IGNORECASE)
++_DURATION_BARE = re.compile(r"\s*([0-9]+(?:\.[0-9]+)?)\s*")
++
++
++class Duration(ParamType[timedelta]):
++    """The Duration type converts strings such as ``1h30m`` or ``250ms``
++    into :class:`~datetime.timedelta` objects.
++
++    A duration is one or more ``<number><unit>`` components using the units
++    ``w``, ``d``, ``h``, ``m``, ``s`` and ``ms`` (case-insensitive). Each unit
++    may be used once, in any order, and whitespace between parts is ignored.
++    The total is rounded half up to a whole microsecond.
++
++    :param default_unit: Unit applied when the whole value is a bare number.
++        Without it, bare numbers are invalid.
++
++    .. versionadded:: 8.6
++    """
++
++    name = "duration"
++
++    def __init__(self, default_unit: str | None = None) -> None:
++        if default_unit is not None:
++            default_unit = default_unit.lower()
++
++            if default_unit not in _DURATION_UNITS:
++                units = ", ".join(_DURATION_UNITS)
++                raise ValueError(
++                    f"Unsupported default_unit {default_unit!r}. Use one of: {units}."
++                )
++
++        self.default_unit = default_unit
++
++    def to_info_dict(self) -> DurationInfoDict:
++        return {"default_unit": self.default_unit, **super().to_info_dict()}
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str:
++        return "DURATION"
++
++    @staticmethod
++    def _build(parts: list[tuple[str, str]]) -> timedelta:
++        # Imported lazily: ``decimal`` is not on the allow-list of modules ``click``
++        # may import at start-up (see tests/test_imports.py).
++        from decimal import Decimal
++        from decimal import ROUND_HALF_UP
++
++        micros = sum(Decimal(number) * _DURATION_UNITS[unit] for number, unit in parts)
++        return timedelta(
++            microseconds=int(micros.to_integral_value(rounding=ROUND_HALF_UP))
++        )
++
++    def _parse(self, text: str) -> timedelta | None:
++        if not text.strip():
++            return None
++
++        if self.default_unit is not None:
++            bare = _DURATION_BARE.fullmatch(text)
++
++            if bare is not None:
++                return self._build([(bare.group(1), self.default_unit)])
++
++        parts: list[tuple[str, str]] = []
++        position = 0
++
++        while position < len(text):
++            match = _DURATION_PART.match(text, position)
++
++            if match is None:
++                return None
++
++            parts.append((match.group(1), match.group(2).lower()))
++            position = match.end()
++
++        units = [unit for _number, unit in parts]
++
++        if len(set(units)) != len(units):
++            return None
++
++        return self._build(parts)
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        if isinstance(value, timedelta):
++            return value
++
++        try:
++            converted = self._parse(str(value))
++        except OverflowError:
++            converted = None
++
++        if converted is None:
++            self.fail(_("{value!r} is not a valid duration.").format(value=value), param, ctx)
++
++        return converted
++
++    def __repr__(self) -> str:
++        return "Duration"
++
++
+ class _NumberParamTypeBase(
+     ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]
+ ):

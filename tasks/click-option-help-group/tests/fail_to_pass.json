@@ -1,0 +1,11 @@
+[
+ "tests/test_help_groups.py::test_arguments_are_unaffected",
+ "tests/test_help_groups.py::test_attribute_defaults_to_none_and_info_dict_is_unchanged",
+ "tests/test_help_groups.py::test_blank_group_names_are_rejected[   ]",
+ "tests/test_help_groups.py::test_blank_group_names_are_rejected[]",
+ "tests/test_help_groups.py::test_group_commands_list_their_option_sections_before_commands",
+ "tests/test_help_groups.py::test_group_names_are_case_sensitive",
+ "tests/test_help_groups.py::test_groups_are_rendered_in_first_use_order_after_options",
+ "tests/test_help_groups.py::test_hidden_options_are_omitted_and_empty_groups_disappear",
+ "tests/test_help_groups.py::test_ungrouped_commands_render_as_before"
+]

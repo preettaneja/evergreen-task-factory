@@ -1,0 +1,19 @@
+[
+ "tests/test_group_aliases.py::test_add_command_accepts_aliases_directly",
+ "tests/test_group_aliases.py::test_alias_and_canonical_name_run_the_same_command",
+ "tests/test_group_aliases.py::test_command_name_cannot_equal_an_existing_alias",
+ "tests/test_group_aliases.py::test_conflict_message_names_the_alias",
+ "tests/test_group_aliases.py::test_conflicting_aliases_raise_value_error_and_register_nothing[existing-alias]",
+ "tests/test_group_aliases.py::test_conflicting_aliases_raise_value_error_and_register_nothing[existing-command]",
+ "tests/test_group_aliases.py::test_conflicting_aliases_raise_value_error_and_register_nothing[own-name]",
+ "tests/test_group_aliases.py::test_conflicting_aliases_raise_value_error_and_register_nothing[repeated]",
+ "tests/test_group_aliases.py::test_get_command_resolves_aliases_to_the_same_object",
+ "tests/test_group_aliases.py::test_group_help_lists_aliases_in_registration_order",
+ "tests/test_group_aliases.py::test_hidden_commands_keep_their_aliases_hidden",
+ "tests/test_group_aliases.py::test_info_name_is_the_canonical_name",
+ "tests/test_group_aliases.py::test_list_commands_returns_canonical_names_only",
+ "tests/test_group_aliases.py::test_nested_group_aliases",
+ "tests/test_group_aliases.py::test_reregistering_a_name_frees_its_old_aliases",
+ "tests/test_group_aliases.py::test_string_aliases_are_rejected",
+ "tests/test_group_aliases.py::test_unknown_command_error_is_unchanged"
+]

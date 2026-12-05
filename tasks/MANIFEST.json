@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "generator": {
+    "name": "evergreen-factory",
+    "version": "1.0.0"
+  },
+  "repository": {
+    "url": "https://github.com/pallets/click.git",
+    "tag": "8.5.1",
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+  },
+  "harbor": "0.25.x",
+  "tasks": {
+    "click-duration-type": "93aaa9c3d335d31cc05ba64cd463f6da9ae786fc237951feb0ff93b0d6492d45",
+    "click-group-aliases": "a31d619239369236858e76dbade624e0f023359d89fd24e93c6c81bc1a55858f",
+    "click-option-exclusive-with": "c99e12725bb8a7ffa1e0f70d3c0d67353a19a39e98b78ffa001245e5d25297b9",
+    "click-option-help-group": "8fb2552ea87917a028a837d914dea69179176869ccd9defb30afff722a69f1a6",
+    "click-prompt-max-attempts": "f4778ec16759e8c9aed129c536bcd1919e533e8bca4f52945f3e582b52f04486"
+  },
+  "cassettes": {
+    "generate/click-duration-type.txt": "82548968b3ae5215b2b95ecc7297dd7c8c1ab9d81d416b31b4415b534bd542b2",
+    "generate/click-group-aliases.txt": "acc92a5d38b016196e723b68fdd44e57ceeb6fa8b5fac8cfe240c466b37bce89",
+    "generate/click-option-exclusive-with.txt": "c9efad0b46bf1a04e75fccebdfc4c054687f27aa86aceec1e9335314c6429aa0",
+    "generate/click-option-help-group.txt": "62ab41f050e3d68f986b7035c5c5a65b8b714eda6ddb0d32013a2a57edd3352f",
+    "generate/click-prompt-max-attempts.txt": "0499cae5db30df9ebd75bcf18477fdb6d3730f442579c6c33542d24b8a4c6be0",
+    "propose.txt": "61cbe06d7a845bdff5fa0427a7fff1b87264141362ad70dd9161e018eb105316"
+  },
+  "merkle_root": "a7157522b881a4c60a2d51e877f4929f600a546098fd956a4568e8b408538392",
+  "generated_at": "2026-12-05T12:00:37+00:00",
+  "llm_calls": [
+    {
+      "key": "propose",
+      "provider": "replay",
+      "model": "claude-sonnet-5-5",
+      "in": 0,
+      "out": 0,
+      "replayed": true
+    },
+    {
+      "key": "generate/click-duration-type",
+      "provider": "replay",
+      "model": "claude-sonnet-5-5",
+      "in": 0,
+      "out": 0,
+      "replayed": true
+    },
+    {
+      "key": "generate/click-option-exclusive-with",
+      "provider": "replay",
+      "model": "claude-sonnet-5-5",
+      "in": 0,
+      "out": 0,
+      "replayed": true
+    },
+    {
+      "key": "generate/click-group-aliases",
+      "provider": "replay",
+      "model": "claude-sonnet-5-5",
+      "in": 0,
+      "out": 0,
+      "replayed": true
+    },
+    {
+      "key": "generate/click-prompt-max-attempts",
+      "provider": "replay",
+      "model": "claude-sonnet-5-5",
+      "in": 0,
+      "out": 0,
+      "replayed": true
+    },
+    {
+      "key": "generate/click-option-help-group",
+      "provider": "replay",
+      "model": "claude-sonnet-5-5",
+      "in": 0,
+      "out": 0,
+      "replayed": true
+    }
+  ]
+}

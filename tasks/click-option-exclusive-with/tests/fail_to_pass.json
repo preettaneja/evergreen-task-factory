@@ -1,0 +1,15 @@
+[
+ "tests/test_exclusive_options.py::test_attribute_is_a_tuple_and_info_dict_is_unchanged",
+ "tests/test_exclusive_options.py::test_can_exclude_an_argument",
+ "tests/test_exclusive_options.py::test_conflict_is_a_usage_error_with_exact_message",
+ "tests/test_exclusive_options.py::test_default_map_does_not_count_as_supplied",
+ "tests/test_exclusive_options.py::test_defaults_never_count_as_supplied",
+ "tests/test_exclusive_options.py::test_each_option_alone_is_fine",
+ "tests/test_exclusive_options.py::test_environment_variables_count_as_supplied",
+ "tests/test_exclusive_options.py::test_first_conflict_found_in_declaration_then_listed_order_is_reported",
+ "tests/test_exclusive_options.py::test_first_declared_option_string_is_used_and_declaration_order_wins",
+ "tests/test_exclusive_options.py::test_help_still_works_with_conflicting_flags",
+ "tests/test_exclusive_options.py::test_prompted_values_count_as_supplied",
+ "tests/test_exclusive_options.py::test_relationship_is_symmetric",
+ "tests/test_exclusive_options.py::test_unknown_parameter_name_is_a_runtime_error_even_when_unused"
+]

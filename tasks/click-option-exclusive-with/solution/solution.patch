@@ -1,0 +1,74 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..3ab2dad 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1364,6 +1364,44 @@ class Command:
+             self.parse_args(ctx, args)
+         return ctx
+ 
++    def _check_exclusive_options(self, ctx: Context) -> None:
++        """Fail if two options that exclude each other were both supplied."""
++        params = self.get_params(ctx)
++        by_name = {param.name: param for param in params if param.name is not None}
++
++        def supplied(param: Parameter) -> bool:
++            source = ctx.get_parameter_source(param.name) if param.name else None
++            return source is not None and source < ParameterSource.DEFAULT_MAP
++
++        for param in params:
++            if not isinstance(param, Option):
++                continue
++
++            for other_name in param.exclusive_with:
++                if other_name not in by_name:
++                    raise RuntimeError(
++                        f"Option {param.name!r} lists unknown parameter"
++                        f" {other_name!r} in exclusive_with."
++                    )
++
++        if ctx.resilient_parsing:
++            return
++
++        for param in params:
++            if not isinstance(param, Option) or not supplied(param):
++                continue
++
++            for other_name in param.exclusive_with:
++                other = by_name[other_name]
++
++                if other is not param and supplied(other):
++                    first, second = sorted((param, other), key=params.index)
++                    ctx.fail(
++                        _("Options {first!r} and {second!r} are mutually exclusive.").format(
++                            first=first.opts[0], second=second.opts[0]
++                        )
++                    )
++
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+@@ -1374,6 +1412,8 @@ class Command:
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        self._check_exclusive_options(ctx)
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -2999,6 +3039,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        exclusive_with: cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3094,7 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.exclusive_with = tuple(exclusive_with or ())
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
