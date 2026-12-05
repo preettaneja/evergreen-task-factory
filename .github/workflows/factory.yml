@@ -1,0 +1,105 @@
+name: factory
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+concurrency:
+  group: factory
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      tasks: ${{ steps.list.outputs.tasks }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: evergreen run
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      - id: list
+        run: echo "tasks=$(ls tasks | grep -v MANIFEST | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: factory-output
+          path: |
+            tasks
+            reports
+            docs
+  harbor:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        task: ${{ fromJson(needs.build.outputs.tasks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: factory-output
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e '.[harbor]'
+      - run: evergreen harbor --task ${{ matrix.task }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: harbor-${{ matrix.task }}
+          path: reports/harbor-*.json
+  publish:
+    needs: [build, harbor]
+    if: always() && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: factory-output
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: harbor-*
+          path: reports
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Record the CI run next to the Harbor results
+        run: |
+          python - <<'PY'
+          import json, os
+          json.dump({"version": "0.25.x", "run_url": f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"}, open("reports/harbor-meta.json", "w"))
+          PY
+      - run: evergreen verify-manifest
+      - run: evergreen report
+      - uses: actions/attest-build-provenance@v1
+        continue-on-error: true
+        with:
+          subject-path: tasks/MANIFEST.json
+      - name: Commit results
+        run: |
+          git config user.name "evergreen-bot"
+          git config user.email "evergreen-bot@users.noreply.github.com"
+          git add tasks reports docs
+          git diff --cached --quiet || git commit -m "chore: refresh tasks, reports and console" -m "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
+          git push
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: evergreen drift
+        continue-on-error: true
