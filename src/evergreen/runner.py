@@ -23,13 +23,16 @@ def _env(repo: Path) -> dict:
 
 
 def run_suite(repo: Path, python: str = sys.executable, timeout: int = 900,
-              targets: list[str] | None = None, extra: list[str] | None = None) -> tuple[set[str], str, int]:
+              targets: list[str] | None = None, extra: list[str] | None = None,
+              bare_path: bool = False) -> tuple[set[str], str, int]:
     """Run pytest; return (passed ids, raw output, exit code)."""
     cmd = [python, "-m", "pytest", "-p", "no:cacheprovider", "-rA", "-q", "--no-header",
            "--continue-on-collection-errors", *(extra or []), *(targets or [])]
+    env = {**os.environ, **_env(repo)}
+    if bare_path:  # container parity: only the interpreter's own directory, no host tools (less, vi, ...)
+        env["PATH"] = str(Path(python).resolve().parent)
     try:
-        proc = subprocess.run(cmd, cwd=repo, capture_output=True, text=True, timeout=timeout,
-                              env={**os.environ, **_env(repo)})
+        proc = subprocess.run(cmd, cwd=repo, capture_output=True, text=True, timeout=timeout, env=env)
     except subprocess.TimeoutExpired:
         return set(), "TIMEOUT", -9
     out = proc.stdout + "\n" + proc.stderr
@@ -42,8 +45,12 @@ def scan_baseline(repo: Path, python: str = sys.executable, rounds: int = 2) -> 
     runs = [run_suite(repo, python) for _ in range(rounds)]
     stable = set.intersection(*(r[0] for r in runs)) if runs else set()
     union = set.union(*(r[0] for r in runs)) if runs else set()
-    return {"passed": sorted(stable), "flaky": sorted(union - stable), "rounds": rounds,
-            "pytest_exit_codes": [r[2] for r in runs]}
+    # Container-parity round: a test that passes on the host but fails with a bare PATH depends on
+    # host tooling a slim task image will not have, so it cannot be a trustworthy regression test.
+    bare = run_suite(repo, python, bare_path=True)[0]
+    env_sensitive = stable - bare
+    return {"passed": sorted(stable - env_sensitive), "flaky": sorted(union - stable), "rounds": rounds,
+            "env_sensitive": sorted(env_sensitive), "pytest_exit_codes": [r[2] for r in runs]}
 
 
 def _exec_agent(kind: str, task_dir: Path, repo: Path) -> None:
