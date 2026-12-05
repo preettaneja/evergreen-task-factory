@@ -1,0 +1,26 @@
+    <section class="page-hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap reveal"><span class="eyebrow">Arena</span><h1>Bring a patch. <span class="grad">Face the hidden tests.</span></h1><p class="lead">Paste any unified diff, or load the reference solution. Evergreen installs real click 8.5.1 and pytest in your browser, applies the patch and runs the task's hidden tests, exactly the check an agent would face. Then sabotage the solution and watch the tests catch it.</p></div>
+    </section>
+    <section class="section" id="arena">
+      <div class="wrap">
+        <div class="a-engine" id="a-engine">Starting the engine…</div>
+        <div class="a-grid">
+          <div class="a-left">
+            <label class="a-label" for="a-task">Task</label>
+            <select id="a-task" class="a-select"></select>
+            <div class="a-info" id="a-info"></div>
+            <label class="a-label" for="a-patch">Patch (unified diff against click 8.5.1)</label>
+            <textarea id="a-patch" class="a-patch mono" spellcheck="false" placeholder="diff --git a/src/click/core.py b/src/click/core.py&#10;--- a/src/click/core.py&#10;+++ b/src/click/core.py&#10;@@ ..."></textarea>
+            <div class="v-actions">
+              <button class="btn primary" id="a-run" type="button">Run hidden tests <span class="arr">&rarr;</span></button>
+              <button class="btn ghost" id="a-ref" type="button">Load reference patch</button>
+              <button class="btn ghost" id="a-clear" type="button">Empty patch (nop)</button>
+              <button class="btn ghost" id="a-mut" type="button">Mutation lab</button>
+            </div>
+          </div>
+          <div class="a-right"><div class="a-label">Result</div><div id="a-out" class="a-out"></div></div>
+        </div>
+      </div>
+    </section>
+    <script src="assets/arena.js" defer></script>
