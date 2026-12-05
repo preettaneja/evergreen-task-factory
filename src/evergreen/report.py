@@ -84,6 +84,7 @@ PAGES = [
     ("index", "Evergreen | Verified, contamination-resistant coding tasks for Harbor", "Evergreen turns a real repository into validated Harbor task packages: novelty-checked, mutation-tested, reproducible and tamper-evident."),
     ("pipeline", "Pipeline | Evergreen", "How Evergreen turns a pinned commit into a sealed Harbor task package in eight stages."),
     ("tasks", "Tasks | Evergreen", "Browse every generated Harbor task: instruction, reference patch, hidden tests and validation trail."),
+    ("arena", "Arena | Evergreen", "Run a patch against a task's hidden tests in your browser with real click 8.5.1 and pytest, then sabotage it with the mutation lab."),
     ("evidence", "Evidence | Evergreen", "Gate matrix, mutation scores, task diversity and Harbor container validation for the latest run."),
     ("provenance", "Provenance | Evergreen", "Merkle root, per-task digests and model usage that make the run tamper-evident."),
     ("verify", "Verify | Evergreen", "Recompute every task digest and the Merkle root in your browser straight from GitHub."),
@@ -114,7 +115,7 @@ def write_all(cfg: Config, run: dict) -> None:
         for k in keys:
             html = html.replace("{{A_%s}}" % k, ' class="active" aria-current="page"' if k == key else "")
         (docs / f"{key}.html").write_text(html)
-    for name in ("app.css", "app.js", "verify.js"):
+    for name in ("app.css", "app.js", "verify.js", "arena.js", "arena_runner.py"):
         shutil.copyfile(str(web / name), docs / "assets" / name)
     (docs / "data.js").write_text("window.EVERGREEN = " + json.dumps(payload, separators=(",", ":")).replace("</", "<\\/") + ";\n")
     (docs / ".nojekyll").write_text("")
