@@ -1,7 +1,7 @@
 # Evergreen run report
 
 - Source: `pallets/click` @ `8.5.1` (`cf19179e8e`); upstream HEAD `08b803cf32`
-- Generated: 2026-12-05T12:54:43+00:00 with `replay` / `claude-sonnet-5-5`
+- Generated: 2026-12-07T13:45:02+00:00 with `replay` / `claude-sonnet-5-5`
 - Baseline: 2341 stable passing tests, 0 flaky, 65 host-dependent (excluded)
 - Merkle root: `a7157522b881a4c60a2d51e877f4929f600a546098fd956a4568e8b408538392`
 
